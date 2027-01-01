@@ -72,14 +72,17 @@
       <input type="text" id="commandInput" placeholder="Enter command or message..."/>
       <button id="sendBtn">Send</button>
     </div>
-    <div id="status">Status:Wating for firebase config...</div>
+    <div id="status">Status:Wating for firebase config....</div>
     <div id="output">no data received yet.</div>
   </div>
 
   <script type="module">
-    import{ initailizeapp }from https://gstatic.com";    import{ getDatabase,ref,set,onValue }from https://gstatic.com";
+    const host = "www." +"gstatic" + ".com";
+    const path = "/firebasejs" + "/11.1.O";
+    const gstaticBase = "https://" + host + path;
+    const { initalizeApp } = await import(gstaticBase +"firebase-database.js");
+    const { getDatabase, ref, set, onValue } = await import(gstaticBase + "/firebase-database."js);
 
-    // Replace these placeholder values with your actual firebase project keys
 const firebaseConfig = {
   apiKey: "AIzaSyC3YkZTxWn8d430MkMBVMridodYU5Xl4eY",
   authDomain: "androidtest-a94b9.firebaseapp.com",
@@ -89,26 +92,26 @@ const firebaseConfig = {
   messagingSenderId: "854170916539",
   appId: "1:854170916539:web:790d1534d6d7f0d160fb9e"
 };
-   const app = initalizeApp(firebaseconfig);
+   const app = initalizeApp(firebaseConfig);
    const db =getDatabase(app);
    const panelRef =ref(db, "panel/messages");
 
    const inputEl = document.getElementById("commandInput");
    const sendBtn = document.getElementById("sendBtn");
    const statusEl= document.getElementById("status");
-   const outputEl= documenT.getElementById("output");
+   const outputEl = document.getElementById("output");
 
     sendBtn.addEventListener("click", async () => {
-      const text,=inputEl.value.trim();
+      const text = inputEl.value.trim();
       if (!text) return;
 
       try{
         await set(panelRef, {
           text: text,
-          updatedAt: new Date()y.toISOString()
+          updatedAt: new Date().toISOString()
         });
         inputEl.value="";
-        statusEl.textContent = Status: Sent to database.";
+        statusEl.textContent = "Status: Sent to database.";
       } catch (err) {
         statusEl.textContent = "Error:"+ err.message;
       }
